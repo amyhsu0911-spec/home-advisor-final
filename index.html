@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f36">
+  <meta name="description" content="揪安心居家顧問服務：線上預約、居家需求評估與家電管理。">
+  <title>揪安心｜居家顧問服務</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="揪安心首頁">
+      <span class="brand-mark">揪</span>
+      <span class="brand-copy"><strong>揪安心</strong><small>居家顧問服務</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要導覽">
+      <button class="nav-link active" id="navClient" type="button">客戶端</button>
+      <button class="nav-link" id="navStaff" type="button">顧問工作台</button>
+    </nav>
+    <div class="header-meta">
+      <span class="demo-label"><i></i> 概念示範系統</span>
+      <button class="logout-btn hidden" id="logoutBtn" type="button">登出</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="clientView" class="view client-view">
+      <div class="hero-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> HOME CARE · 居家顧問服務</div>
+          <h1>讓家的每個需要，<br><em>都有一個安心的解答。</em></h1>
+          <p class="hero-desc">從家電挑選、空間評估到安裝後教學，讓居家顧問陪你一起整理需求，找到真正適合生活的解決方案。</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#booking">預約居家顧問 <span>↗</span></a>
+            <button class="secondary-button" type="button" data-action="open-status">查詢案件進度 <span>→</span></button>
+          </div>
+          <div class="hero-footnote"><span class="check-icon">✓</span> 先了解生活需求，再提供合適建議</div>
+        </div>
+        <div class="hero-art" aria-label="居家情境插畫">
+          <div class="art-sun"></div>
+          <div class="art-window"><div></div><div></div></div>
+          <div class="art-room">
+            <div class="art-wall-frame"><span>HOME</span><small>feels like<br>your place</small></div>
+            <div class="art-shelf"><i></i><i></i><i></i></div>
+            <div class="art-sofa"><b></b><i></i></div>
+            <div class="art-plant"><i></i><b></b></div>
+            <div class="art-rug"></div>
+          </div>
+          <div class="floating-note"><span class="note-icon">✳</span><span><b>你的生活需求</b><small>值得被好好聆聽</small></span></div>
+          <div class="art-caption">A HOME THAT FITS YOU</div>
+        </div>
+      </div>
+
+      <section class="service-strip" aria-label="服務特色">
+        <div class="service-item"><span class="service-number">01</span><div><b>先聊需求</b><small>了解家庭成員與生活習慣</small></div></div>
+        <div class="service-item"><span class="service-number">02</span><div><b>專人評估</b><small>依空間與預算提出建議</small></div></div>
+        <div class="service-item"><span class="service-number">03</span><div><b>持續照顧</b><small>安裝教學與售後追蹤</small></div></div>
+      </section>
+
+      <section class="booking-section" id="booking">
+        <div class="section-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LET'S START HERE</div>
+          <h2>預約你的居家顧問</h2>
+          <p>留下基本資料與想解決的問題，我們會安排專人聯繫，確認適合的服務方式與時間。</p>
+          <div class="trust-note"><span>✦</span> 資料僅供本示範系統服務流程使用</div>
+        </div>
+        <form class="booking-card" id="bookingForm">
+          <div class="form-card-head"><div><span class="form-kicker">BOOK AN APPOINTMENT</span><h3>預約資料</h3></div><span class="required-hint">* 為必填欄位</span></div>
+          <div class="form-grid">
+            <label>姓名<span>*</span><input name="name" required maxlength="80" placeholder="請輸入聯絡人姓名"></label>
+            <label>聯絡電話 <span>*</span><input name="phone" required maxlength="40" placeholder="例如：0912-345-678"></label>
+            <label>電子信箱<input name="email" type="email" maxlength="160" placeholder="example@email.com"></label>
+            <label>家庭組成<select name="household_type"><option value="">請選擇</option><option>單身／獨居</option><option>夫妻／伴侶</option><option>與子女同住</option><option>三代同堂</option><option>與長輩同住</option><option>其他</option></select></label>
+            <label>居住類型<select name="home_type"><option value="">請選擇</option><option>電梯大樓</option><option>公寓</option><option>透天厝</option><option>租屋</option><option>其他</option></select></label>
+            <label>居家坪數<input name="home_size" maxlength="40" placeholder="例如：室內約 25 坪"></label>
+            <label class="full-span">服務地址<input name="address" maxlength="240" placeholder="請填寫縣市、區域與地址"></label>
+            <label>想預約的服務 <span>*</span><select name="service_type" required><option value="">請選擇服務項目</option><option>居家家電需求諮詢</option><option>家電汰換評估</option><option>智慧家電規劃</option><option>銀髮友善家電諮詢</option><option>安裝與使用教學</option><option>其他居家需求</option></select></label>
+            <label>希望聯繫方式<select name="contact_method"><option>電話</option><option>電子信箱</option></select></label>
+            <label id="otherServiceWrap" class="full-span hidden">請說明其他居家需求 <span>*</span><input name="service_type_other" maxlength="100" placeholder="例如：全室照明規劃、廚房淨水設備評估……"></label>
+            <label class="full-span">希望服務方式 <span>*</span><select name="channel" required><option>到府服務</option><option>門市諮詢</option></select></label>
+            <label>預約日期 <span>*</span><input type="date" name="appointment_date" required></label>
+            <label>方便時段<select name="appointment_time"><option value="">時段待顧問確認</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+            <label class="full-span">目前遇到的問題或需求<textarea name="needs" rows="3" maxlength="2000" placeholder="例如：家中長輩不熟悉智慧家電，希望找操作簡單的洗衣機……"></textarea></label>
+            <label class="full-span">其他備註<textarea name="notes" rows="2" maxlength="2000" placeholder="還有其他希望顧問事先了解的事情嗎？"></textarea></label>
+          </div>
+          <div class="form-bottom"><p>送出後，顧問將依照你提供的聯絡方式與你確認預約細節。</p><button class="primary-button" type="submit">送出預約</button></div>
+          <div class="form-message" id="bookingMessage" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+      <footer class="site-footer"><span>揪安心｜居家顧問服務概念原型</span><span>本系統為課程提案示範，非全國電子官方服務。</span></footer>
+    </section>
+
+    <section id="staffView" class="view staff-view hidden">
+      <div id="loginPanel" class="login-layout">
+        <div class="login-copy"><div class="eyebrow"><span class="eyebrow-line"></span> CONSULTANT PORTAL</div><h1>把每一次服務，<br><em>都變成長期的信任。</em></h1><p>管理客戶資料、預約安排、家電紀錄與後續關懷，讓顧問服務從一次交易延伸到長期陪伴。</p><div class="login-benefit"><span>✦</span> 一站式客戶與服務管理</div></div>
+        <form id="loginForm" class="login-card">
+          <div class="login-symbol">揪</div><span class="form-kicker">WELCOME BACK</span><h2>顧問工作台登入</h2><p>請使用示範帳號進入管理介面。</p>
+          <label>帳號<input name="username" required autocomplete="off" placeholder="請輸入帳號"></label>
+          <label>密碼
+            <div class="password-wrap">
+              <input id="loginPassword" name="password" type="password" required autocomplete="new-password" placeholder="請輸入密碼">
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="顯示密碼" title="顯示密碼">
+                <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </label>
+          <button class="primary-button full-button" type="submit">登入工作台</button>
+          <div class="login-error" id="loginError" role="alert"></div>
+        </form>
+      </div>
+
+      <div id="workspace" class="workspace hidden">
+        <div class="workspace-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADVISOR WORKSPACE</div><h1>顧問工作台</h1><p>每一份需求紀錄，都是更貼近顧客生活的開始。</p></div><div class="user-chip"><span class="user-avatar">顧</span><span><b id="currentUserName">居家顧問</b><small id="currentUserRole">服務管理</small></span></div></div>
+        <div class="workspace-layout">
+          <aside class="sidebar">
+            <span class="sidebar-label">工作管理</span>
+            <button class="side-link active" data-tab="dashboard"><span>▦</span> 總覽儀表板</button>
+            <button class="side-link" data-tab="customers"><span>♧</span> 客戶管理</button>
+            <button class="side-link" data-tab="appointments"><span>▣</span> 預約管理</button>
+            <button class="side-link" data-tab="appliances"><span>⌂</span> 家電清單</button>
+            <button class="side-link" data-tab="crm"><span>✳</span> CRM 追蹤</button>
+            <div class="sidebar-help"><span>✦</span><b>服務小提醒</b><p>完整記錄顧客的家庭情境與家電使用狀況，有助於提供更貼近需求的建議。</p></div>
+          </aside>
+          <section class="workspace-main">
+            <div class="panel-toolbar"><div><span class="panel-overline" id="panelOverline">OVERVIEW</span><h2 id="panelTitle">服務總覽</h2></div><div id="panelActions"></div></div>
+            <div id="panel" class="panel-content"><div class="loading-state">正在載入資料……</div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalRoot" class="modal-root hidden" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
